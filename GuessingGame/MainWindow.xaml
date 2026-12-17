@@ -1,0 +1,349 @@
+﻿<Window x:Class="GuessingGame.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Number Guessing Game" 
+        Height="700" 
+        Width="1100"
+        WindowStartupLocation="CenterScreen"
+        ResizeMode="CanResize"  
+        Background="Black"
+        Loaded="Window_Loaded"
+        StateChanged="Window_StateChanged">
+
+    <Grid>
+        <!-- BACKGROUND -->
+        <Image Source="Assets/Images/background.png" 
+               Stretch="Fill"
+               HorizontalAlignment="Center"
+               VerticalAlignment="Center"/>
+
+        <!-- MAIN GAME UI -->
+        <Grid x:Name="GameUIGrid" Margin="20">
+            <Grid.RowDefinitions>
+                <RowDefinition Height="18*"/>
+                <RowDefinition Height="77*"/>
+                <RowDefinition Height="5*"/>
+            </Grid.RowDefinitions>
+
+            <!-- TOP RIGHT BUTTONS -->
+            <StackPanel Grid.Row="0" 
+                        Orientation="Horizontal" 
+                        HorizontalAlignment="Right" 
+                        VerticalAlignment="Top"
+                        Margin="0,55,15,0">
+
+                <Button x:Name="btnRestart" 
+                        Content="RESTART" 
+                        Width="140" 
+                        Height="40" 
+                        FontSize="18" 
+                        FontWeight="Regular"
+                        Background="#4CAF50" 
+                        Foreground="White"
+                        BorderThickness="5" 
+                        BorderBrush="Black"
+                        FontFamily="ROG Fonts"
+                        Click="Restart_Click"
+                        Visibility="Collapsed"
+                        Margin="0,0,10,0"/>
+
+                <Button x:Name="btnQuit" 
+                        Content="QUIT" 
+                        Width="100" 
+                        Height="40" 
+                        FontSize="18" 
+                        FontWeight="Regular"
+                        Background="#F44336" 
+                        Foreground="White"
+                        BorderThickness="5" 
+                        BorderBrush="Black"
+                        FontFamily="ROG Fonts"
+                        Click="Quit_Click"/>
+            </StackPanel>
+
+            <!-- CENTER SECTION (77%) -->
+            <Grid Grid.Row="1">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="30*"/>
+                    <ColumnDefinition Width="5*"/>
+                    <ColumnDefinition Width="65*"/>
+                </Grid.ColumnDefinitions>
+
+                <!-- LEFT PANEL (30%) -->
+                <Border Grid.Column="0" 
+                        Background="#DDFFFFFF" 
+                        CornerRadius="10" 
+                        Padding="10">
+                    <Grid>
+                        <Grid.RowDefinitions>
+                            <RowDefinition Height="*"/>
+                            <RowDefinition Height="*"/>
+                            <RowDefinition Height="*"/>
+                            <RowDefinition Height="*"/>
+                        </Grid.RowDefinitions>
+
+                        <!-- Player Name Section -->
+                        <StackPanel Grid.Row="0" VerticalAlignment="Center" Margin="5">
+                            <TextBlock Text="PLAYER NAME:" 
+                                       FontSize="30" 
+                                       FontWeight="Regular" 
+                                       Foreground="Black"
+                                       HorizontalAlignment="Center"
+                                       FontFamily="ROG Fonts"
+                                       Margin="0,0,0,8"/>
+
+                            <Border Background="Transparent" 
+                                    BorderBrush="Black" 
+                                    BorderThickness="3" 
+                                    CornerRadius="10"
+                                    Margin="10,0,10,0">
+                                <TextBox x:Name="txtPlayerName" 
+                                         Width="Auto" 
+                                         Height="38" 
+                                         FontSize="18"
+                                         FontFamily="ROG Fonts"
+                                         TextAlignment="Center"
+                                         Background="Transparent"
+                                         BorderThickness="0"/>
+                            </Border>
+                        </StackPanel>
+
+                        <!-- Tries Section -->
+                        <StackPanel Grid.Row="1" VerticalAlignment="Center" Margin="5">
+                            <TextBlock Text="ATTEMPTS:" 
+                                       FontSize="30" 
+                                       FontWeight="Regular" 
+                                       Foreground="Black"
+                                       HorizontalAlignment="Center"
+                                       FontFamily="ROG Fonts"
+                                       Margin="0,8,0,5"/>
+
+                            <TextBlock x:Name="txtTries" 
+                                       Text="5" 
+                                       FontSize="40" 
+                                       FontWeight="Regular" 
+                                       Foreground="#FF6B00"
+                                       HorizontalAlignment="Center"
+                                       FontFamily="ROG Fonts"/>
+                        </StackPanel>
+
+                        <!-- Level Section -->
+                        <StackPanel Grid.Row="2" VerticalAlignment="Center" Margin="5">
+                            <TextBlock Text="LEVEL:" 
+                                       FontSize="30" 
+                                       FontWeight="Regular" 
+                                       Foreground="Black"
+                                       HorizontalAlignment="Center"
+                                       FontFamily="ROG Fonts"
+                                       Margin="0,8,0,5"/>
+
+                            <TextBlock x:Name="txtLevel" 
+                                       Text="1" 
+                                       FontSize="40" 
+                                       FontWeight="Regular" 
+                                       Foreground="#2196F3"
+                                       HorizontalAlignment="Center"
+                                       FontFamily="ROG Fonts"/>
+                        </StackPanel>
+
+                        <!-- Score Section -->
+                        <StackPanel Grid.Row="3" VerticalAlignment="Center" Margin="5">
+                            <TextBlock Text="SCORE:" 
+                                       FontSize="30" 
+                                       FontWeight="Regular" 
+                                       Foreground="Black"
+                                       HorizontalAlignment="Center"
+                                       FontFamily="ROG Fonts"
+                                       Margin="0,8,0,5"/>
+
+                            <TextBlock x:Name="txtScore" 
+                                       Text="0" 
+                                       FontSize="40" 
+                                       FontWeight="Regular" 
+                                       Foreground="#4CAF50"
+                                       HorizontalAlignment="Center"
+                                       FontFamily="ROG Fonts"/>
+                        </StackPanel>
+                    </Grid>
+                </Border>
+
+                <!-- SPACING (5%) -->
+
+                <!-- RIGHT PANEL (65%) -->
+                <Border Grid.Column="2" 
+                        Background="#00FF6B00" 
+                        CornerRadius="10" 
+                        Padding="25">
+                    <Grid>
+                        <Grid.RowDefinitions>
+                            <RowDefinition Height="Auto"/>
+                            <RowDefinition Height="*"/>
+                            <RowDefinition Height="Auto"/>
+                        </Grid.RowDefinitions>
+
+                        <!-- Welcome Message -->
+                        <StackPanel Grid.Row="0">
+                            <TextBlock x:Name="txtWelcomeBig" 
+                                       Text="Welcome!" 
+                                       FontSize="42" 
+                                       FontWeight="Regular" 
+                                       Foreground="#4CAF50"
+                                       HorizontalAlignment="Center"
+                                       FontFamily="ROG Fonts"
+                                       Margin="0,20,0,10"/>
+                            <TextBlock x:Name="txtWelcome" 
+                                       Text="Enter your name and click START to begin." 
+                                       FontSize="18" 
+                                       FontWeight="Bold" 
+                                       Foreground="#333333"
+                                       HorizontalAlignment="Center"
+                                       TextWrapping="Wrap"
+                                       TextAlignment="Center"
+                                       FontFamily="Comic Sans MS"/>
+                        </StackPanel>
+
+                        <!-- Center Content -->
+                        <StackPanel Grid.Row="1" 
+                                    VerticalAlignment="Center"
+                                    HorizontalAlignment="Center">
+
+                            <!-- Number Input Section -->
+                            <StackPanel x:Name="NumberInputPanel" 
+                                        Visibility="Collapsed"
+                                        HorizontalAlignment="Center">
+
+                                <Border Background="Transparent" 
+                                        BorderBrush="Yellow" 
+                                        BorderThickness="4" 
+                                        CornerRadius="10"
+                                        HorizontalAlignment="Center"
+                                        Margin="0,0,0,25">
+                                    <TextBox x:Name="txtNumberInput" 
+                                             Width="220" 
+                                             Height="55" 
+                                             FontSize="28" 
+                                             FontWeight="Regular"
+                                             FontFamily="ROG Fonts"
+                                             TextAlignment="Center"
+                                             Background="Transparent"
+                                             BorderThickness="0"
+                                             MaxLength="3"/>
+                                </Border>
+
+                                <!-- Guess Button -->
+                                <Button x:Name="btnGuess" 
+                                        Content="GUESS" 
+                                        Width="220" 
+                                        Height="55" 
+                                        FontSize="24" 
+                                        FontWeight="Regular"
+                                        Background="#2196F3" 
+                                        Foreground="White"
+                                        BorderThickness="5" 
+                                        BorderBrush="Black"
+                                        FontFamily="ROG Fonts"
+                                        Click="Guess_Click"
+                                        Margin="0,0,0,15"/>
+
+                                <!-- Give Up Button -->
+                                <Button x:Name="btnGiveUp" 
+                                        Content="GIVE UP" 
+                                        Width="220" 
+                                        Height="50" 
+                                        FontSize="22" 
+                                        FontWeight="regular"
+                                        Background="#F44336" 
+                                        Foreground="White"
+                                        BorderThickness="5" 
+                                        BorderBrush="BLack"
+                                        FontFamily="ROG Fonts"
+                                        Click="GiveUp_Click"/>
+                            </StackPanel>
+
+                            <!-- Start Button -->
+                            <Button x:Name="btnStart" 
+                                    Content="START GAME" 
+                                    Width="250" 
+                                    Height="60" 
+                                    FontSize="26" 
+                                    FontWeight="Regular"
+                                    Background="#FF6B00" 
+                                    Foreground="White"
+                                    BorderThickness="5" 
+                                    BorderBrush="Black"
+                                    FontFamily="ROG Fonts"
+                                    Click="Start_Click"/>
+                        </StackPanel>
+
+                        <!-- Hint/Result Display -->
+                        <StackPanel Grid.Row="2">
+                            <TextBlock x:Name="txtHint" 
+                                       Text="" 
+                                       FontSize="22" 
+                                       FontWeight="Bold" 
+                                       Foreground="#FF0000"
+                                       HorizontalAlignment="Center"
+                                       TextWrapping="Wrap"
+                                       TextAlignment="Center"
+                                       FontFamily="Comic Sans MS"
+                                       Margin="0,15,0,0"/>
+                        </StackPanel>
+                    </Grid>
+                </Border>
+            </Grid>
+
+            <!-- BOTTOM SPACING (5%) -->
+            <Grid Grid.Row="2"/>
+        </Grid>
+
+        <!-- WIN/LOSE OVERLAY -->
+        <Grid x:Name="OverlayPanel" 
+              Visibility="Collapsed" 
+              Background="#CC000000">
+
+            <StackPanel HorizontalAlignment="Center" 
+                        VerticalAlignment="Center">
+
+                <Image x:Name="imgResult" 
+                       Source="Assets/Images/win.png" 
+                       Width="400" 
+                       Height="300"
+                       Margin="0,0,0,30"/>
+
+                <Button x:Name="btnContinue" 
+                        Content="CONTINUE" 
+                        Width="200" 
+                        Height="60" 
+                        FontSize="24" 
+                        FontWeight="Regular"
+                        Background="#4CAF50" 
+                        Foreground="White"
+                        BorderThickness="3" 
+                        BorderBrush="White"
+                        FontFamily="ROG Fonts"
+                        Click="Continue_Click"
+                        Margin="0,0,0,15"/>
+
+                <Button x:Name="btnBack" 
+                        Content="BACK" 
+                        Width="200" 
+                        Height="60" 
+                        FontSize="24" 
+                        FontWeight="regular"
+                        Background="#2196F3" 
+                        Foreground="White"
+                        BorderThickness="3" 
+                        BorderBrush="White"
+                        FontFamily="ROG Fonts"
+                        Click="Back_Click"
+                        Visibility="Collapsed"/>
+            </StackPanel>
+        </Grid>
+
+        <!-- MEDIA PLAYER -->
+        <MediaElement x:Name="bgMusic" 
+                      LoadedBehavior="Manual" 
+                      UnloadedBehavior="Stop" 
+                      Volume="0.4"/>
+    </Grid>
+</Window>
